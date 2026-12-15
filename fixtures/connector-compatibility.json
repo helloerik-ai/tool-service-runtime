@@ -1,0 +1,43 @@
+{
+  "connectorManifestPath": "/.well-known/erik-connector.json",
+  "connectorRegistrationPath": "/api/connector/register",
+  "connectorInvocationPrefix": "/erik/tools/",
+  "acceptedManifestShapes": [
+    {
+      "version": 1,
+      "name": "Legacy connector",
+      "tools": []
+    },
+    {
+      "version": 1,
+      "name": "Browser v2 connector",
+      "browser": {
+        "version": 2,
+        "routes": [
+          { "path": "/connect", "method": "POST", "trust": "setup" },
+          { "path": "/oauth/callback", "method": "GET", "trust": "provider" }
+        ],
+        "redirectOrigins": ["https://provider.example"]
+      },
+      "tools": []
+    },
+    {
+      "version": 2,
+      "name": "Direct tools connector",
+      "browser": {
+        "version": 2,
+        "routes": [],
+        "redirectOrigins": []
+      },
+      "resources": [],
+      "tools": []
+    }
+  ],
+  "currentDeployments": [
+    { "id": "fortnox", "manifestVersion": 1, "browserVersion": 2 },
+    { "id": "google-drive", "manifestVersion": 2, "browserVersion": 2 },
+    { "id": "slack", "manifestVersion": 1, "browserVersion": 2 },
+    { "id": "ssh", "manifestVersion": 1, "browserVersion": 2 },
+    { "id": "woocommerce", "manifestVersion": 2, "browserVersion": 2 }
+  ]
+}

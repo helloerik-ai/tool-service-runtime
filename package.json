@@ -1,0 +1,49 @@
+{
+  "name": "@helloerik-ai/tool-service-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared protocol contract for independently deployed Erik tool services",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/helloerik-ai/tool-service-runtime.git"
+  },
+  "homepage": "https://github.com/helloerik-ai/tool-service-runtime#readme",
+  "bugs": {
+    "url": "https://github.com/helloerik-ai/tool-service-runtime/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "packageManager": "pnpm@10.17.1",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "examples",
+    "fixtures",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist coverage",
+    "check": "tsc --noEmit && tsc -p tsconfig.examples.json",
+    "test": "tsx --test test/*.test.ts",
+    "scan:secrets": "sh scripts/secret-scan.sh",
+    "build": "tsc -p tsconfig.build.json",
+    "verify": "pnpm clean && pnpm build && pnpm check && pnpm test && pnpm scan:secrets && git diff --exit-code -- dist && test -z \"$(git ls-files --others --exclude-standard -- dist)\""
+  },
+  "devDependencies": {
+    "@helloerik-ai/connector-runtime": "git+https://github.com/helloerik-ai/connector-runtime.git#4beba0c8a6403df4e884e16199fc1e67a11a4307",
+    "connector-runtime-v54": "git+https://github.com/helloerik-ai/connector-runtime.git#54e4113639361dc7d72c944377ae89060dd7c599",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

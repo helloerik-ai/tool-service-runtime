@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "service": {
+    "id": "connection-tools",
+    "name": "Connection tools",
+    "description": "Manage Erik connections through the existing application API."
+  },
+  "tools": [
+    {
+      "name": "list_connections",
+      "title": "List connections",
+      "description": "Lists the connections visible to the acting member.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "connections": { "type": "array" }
+        },
+        "required": ["connections"],
+        "additionalProperties": false
+      },
+      "api": [
+        { "method": "GET", "path": "/api/connections" }
+      ]
+    },
+    {
+      "name": "disconnect_connection",
+      "title": "Disconnect connection",
+      "description": "Disconnects one connection when the acting member is authorized.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "connectionId": { "type": "string" }
+        },
+        "required": ["connectionId"],
+        "additionalProperties": false
+      },
+      "api": [
+        { "method": "POST", "path": "/api/connections/{connectionId}/disconnect" }
+      ]
+    }
+  ]
+}
